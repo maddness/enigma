@@ -1,8 +1,8 @@
 # Энигма
 
-[Открыть 3D-модель в браузере](https://enigma.fireroom.chatgpt.site/)
+[Открыть 3D-модель в браузере](https://enigma.fireroom.chatgpt.site/) · [Как я собрала «Энигму»](https://enigma-backstage.fireroom.chatgpt.site/)
 
-![«Как я собрала Энигму» — обложка интерактивной статьи](docs/cover.jpg)
+[![«Как я собрала Энигму» — обложка интерактивной статьи](docs/cover.jpg)](https://enigma-backstage.fireroom.chatgpt.site/)
 
 В папке [dist](dist) лежат две самостоятельные страницы. Чтобы открыть любую из них без интернета, скачайте файл на GitHub кнопкой **Download raw file** и откройте его в браузере.
 

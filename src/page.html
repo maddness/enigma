@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110f0d">
+<meta name="description" content="Загляните в Энигму. Введите слово, проследите за световым сигналом и узнайте, как открыть секретное письмо. Интерактивная 3D-модель на русском языке.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23191512' stroke='%23f8cd7a' stroke-width='3'/%3E%3Cpath stroke='%23ffe0a2' fill='none' stroke-width='4' d='M44 16H21v32h23M21 32h20'/%3E%3C/svg%3E">
+<title>Энигма</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<main id="exhibit">
+  <div id="backdrop" aria-hidden="true"></div>
+  <canvas id="poster" aria-hidden="true"></canvas>
+  <canvas id="model" aria-label="Объёмная модель шифровальной машины «Энигма». Поверните её мышью или пальцем. Колесо мыши меняет уровень приближения."></canvas>
+  <button id="filmPrint" aria-label="Рассмотреть афишу фильма «Игра в имитацию»" hidden></button>
+  <div id="ambient" aria-hidden="true">
+    <i id="lampAura"></i><i id="keyAura"></i><i id="bulbAura"></i><div id="dust"></div>
+  </div>
+  <div id="shading" aria-hidden="true"></div>
+  <div id="annotations"><svg id="leaders" aria-hidden="true"></svg><div id="points"></div></div>
+  <header id="header">
+    <div class="brand"><span id="seal"></span><h1>Энигма</h1></div>
+    <div class="modes" role="group" aria-label="Что сделать с сообщением">
+      <button data-mode="enc" aria-pressed="true"><i data-icon="lock"></i>Шифрование</button>
+      <button data-mode="dec" aria-pressed="false"><i data-icon="unlock"></i>Расшифровка</button>
+    </div>
+    <div class="tools">
+      <button id="tour" title="Экскурсия с озвучкой" aria-label="Экскурсия с озвучкой" aria-pressed="false"><i data-icon="headphones"></i><span>Экскурсия</span></button>
+      <button class="round" id="sound" aria-label="Включить звук" aria-pressed="false" title="Включить звук"><i data-icon="mute"></i></button>
+      <button class="round" id="help" aria-label="Как пользоваться" title="Как пользоваться"><i data-icon="help"></i></button>
+      <button class="round" id="full" aria-label="На весь экран" title="На весь экран"><i data-icon="fullscreen"></i></button>
+    </div>
+  </header>
+  <nav class="levels" aria-label="Уровень приближения">
+    <button data-level="-1"><span class="medal"><i data-icon="case"></i></span><span>Футляр</span></button>
+    <button data-level="0" aria-current="step"><span class="medal"><i data-icon="keyboard"></i></span><span>Клавиши</span></button>
+    <button data-level="1"><span class="medal"><i data-icon="gears"></i></span><span>Механизм</span></button>
+    <button data-level="2"><span class="medal"><i data-icon="rotors"></i></span><span>Роторы</span></button>
+    <button data-level="3"><span class="medal"><i data-icon="bolt"></i></span><span>Путь сигнала</span></button>
+  </nav>
+
+  <button id="openCase" class="brass" hidden><i data-icon="unlock"></i>Открыть футляр</button>
+  <div id="viewTools">
+    <button id="resetView" class="round" title="Вернуть исходный ракурс" aria-label="Вернуть исходный ракурс"><i data-icon="home"></i></button>
+    <button id="zoomIn" class="round" title="Приблизить" aria-label="Приблизить"><i data-icon="plus"></i></button>
+    <button id="zoomOut" class="round" title="Отдалить" aria-label="Отдалить"><i data-icon="minus"></i></button>
+  </div>
+  <div id="fallback" hidden></div>
+
+  <section id="controls" aria-label="Набор и воспроизведение сообщения">
+    <div class="story" id="story">
+      <span id="tourStep" hidden></span>
+      <button id="explanation" aria-label="Узнать больше об этом шаге"><span id="hint"></span><i data-icon="info"></i></button>
+    </div>
+    <div class="console">
+      <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
+      <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+      <div class="exchange">
+        <div class="word">
+          <div class="wordTitle">
+            <button class="label" id="edit" title="Своё сообщение или 30 примеров"><span id="inputName">Сообщение</span><i data-icon="edit"></i></button>
+            <button id="random" title="Случайное слово" aria-label="Случайное слово"><i data-icon="dice"></i></button>
+          </div>
+          <div class="tiles source" id="letters" role="group" aria-label="Вводимые буквы"></div>
+        </div>
+        <div class="flow" aria-hidden="true">
+          <span id="count" hidden></span>
+          <svg width="60" height="22" viewBox="0 0 60 22" fill="none" stroke="currentColor">
+            <path d="M4 11h49m-9-6 10 6-10 6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 8l3 3-3 3-3-3z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="word">
+          <button class="label" id="copy" title="Скопировать результат"><span id="outputName">Шифр</span><i data-icon="copy"></i></button>
+          <div class="tiles result" id="encoded" role="group" aria-label="Полученные буквы"></div>
+        </div>
+      </div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="playback">
+        <button id="replay" class="plain" aria-label="Начать сначала" title="Начать сначала"><i data-icon="reset"></i></button>
+        <button id="play" class="brass" aria-label="Запустить" title="Запустить анимацию"><i data-icon="play"></i><span>Запустить</span></button>
+        <button id="next" class="plain" aria-label="Следующая буква" title="Следующая буква"><i data-icon="step"></i></button>
+        <div class="speed">
+          <button id="rate" aria-haspopup="true" aria-expanded="false" aria-label="Скорость воспроизведения" title="Скорость"><span>1×</span><i data-icon="down"></i></button>
+          <div id="rates" role="group" aria-label="Скорость" hidden>
+            <button data-rate="0.5">0,5×</button><button data-rate="1" aria-pressed="true">1×</button><button data-rate="2">2×</button><button data-rate="4">4×</button>
+          </div>
+        </div>
+        <button id="settings" class="plain" title="Настройки машины" aria-label="Настройки машины"><i data-icon="settings"></i></button>
+      </div>
+    </div>
+  </section>
+  <div id="notice" role="status" hidden></div>
+  <div class="sr" id="announce" aria-live="polite"></div>
+  <dialog id="modal" aria-labelledby="modalHeading">
+    <div class="inner">
+      <header class="dialogHeader"><h2 id="modalHeading"></h2><button class="round" aria-label="Закрыть" id="closeDialog"><i data-icon="close"></i></button></header>
+      <div id="dialogBody"></div>
+    </div>
+  </dialog>
+  <div id="loading" role="status"><div class="loader"><span></span></div><b>Энигма</b><span>Собираем механизм…</span></div>
+  <noscript>Для работы модели включите JavaScript в браузере.</noscript>
+</main>
+<script>/*SCRIPT*/</script>
+<!--LICENSES-->
+</body>
+</html>

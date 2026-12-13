@@ -1,0 +1,26 @@
+{
+  "name": "enigma-exhibit",
+  "description": "Интерактивная модель Энигмы на русском языке",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && npm run build:article",
+    "test": "node --test test/*.test.mjs",
+    "check:browser": "node test/browser.mjs",
+    "check:layout": "node test/responsive.mjs",
+    "build:article": "cd workshop && node build.mjs",
+    "check:article": "cd workshop && node check.mjs",
+    "render:article": "cd workshop && node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "5.3.0",
+    "@fontsource-variable/lora": "5.3.0",
+    "@fontsource-variable/onest": "5.3.1",
+    "esbuild": "0.25.10",
+    "playwright-core": "1.58.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "sharp": "0.34.5"
+  }
+}

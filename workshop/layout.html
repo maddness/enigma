@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru" class="nojs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Как я собрала «Энигму» — за кулисами 3D-сцены</title>
+<meta name="description" content="Откуда взялись афиша и текстуры, как собрать клавишу и провести световой сигнал сквозь три ротора. Интерактивный разбор сцены на Three.js.">
+<meta name="theme-color" content="#100e0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23191512' stroke='%23f8cd7a' stroke-width='3'/%3E%3Cpath stroke='%23ffe0a2' fill='none' stroke-width='4' d='M20 17H41v30H20M24 32h17'/%3E%3C/svg%3E">
+<style>/*FONTS*/ /*CSS*/</style>
+<script>document.documentElement.className=location.search.includes('print=1')?'print':'js'</script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="redo" viewBox="0 0 24 24"><path d="M4.6 9a8 8 0 1 1 1.15 7.8M4 3.8v6h6"/></symbol>
+<symbol id="drag" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+</svg>
+<header id="start">
+<div class="cap">
+ <a class="brand" href="#start">@@emblem@@<span>Энигма</span></a>
+ <nav aria-label="Главы"><a href="#photo">Афиша</a><a href="#materials">Текстуры</a><a href="#parts">Геометрия</a><a href="#light">Свет</a><a href="#current">Анимация</a></nav>
+ <a class="visit" href="https://enigma.fireroom.chatgpt.site/" target="_blank" rel="noopener noreferrer">Открыть модель <svg><use href="#ext"/></svg></a>
+</div>
+<div class="hero">
+ <div class="art"><img src="@@hero@@" alt="Открытая «Энигма» на деревянном столе. На клавиатуре подсвечена П, на панели горит Ю." fetchpriority="high">
+   <a class="hot p1" href="#parts" aria-label="К устройству клавиши"><span>Клавиши</span></a>
+   <a class="hot p2" href="#materials" aria-label="К фактуре корпуса"><span>Шпон</span></a>
+   <a class="hot p3" href="#objects" aria-label="К устройству часов"><span>Часы</span></a>
+ </div>
+ <div class="lead">
+  <div class="kicker"><i></i> За кулисами 3D-сцены</div>
+  <h1>Как я собрала<br><em>«Энигму»</em></h1>
+  <p>Я написала эту сцену на JavaScript с&nbsp;помощью Three.js. Каждую деталь, от&nbsp;зубца шестерёнки до&nbsp;звена часовой цепочки, браузер строит по&nbsp;формулам.</p>
+  <a class="start" href="#photo"><span><svg><use href="#down"/></svg></span>Начать разбор</a>
+ </div>
+</div>
+<div class="folio"><span>Интерактивная мастерская</span><i></i><b>01 — 05</b></div>
+</header>
+<main>
+<section class="cream intro" id="photo"><div class="bound split">
+ <figure class="evidence">
+   <img class="eprint" src="@@poster@@" alt="Афиша в свете настольной лампы">
+   <div class="original"><img src="@@film@@" alt="Русская афиша фильма «Игра в имитацию» с Бенедиктом Камбербэтчем"><span>Исходная афиша</span></div>
+ </figure>
+ <article class="copy">
+   <div class="index"><b>01</b><i></i>Афиша</div>
+   <h2>Откуда здесь<br><em>Камбербэтч?</em></h2>
+   <div class="beat"><p>На столе лежит русская афиша фильма <a class="in" href="https://www.kinopoisk.ru/film/635772/" target="_blank" rel="noopener noreferrer">«Игра в имитацию»</a>. В нём Бенедикт Камбербэтч сыграл Алана Тьюринга.</p>
+   <p>Я взяла афишу с Кинопоиска, уменьшила до 512 × 768 пикселей и сохранила в WebP.</p></div>
+   <p>Для бумаги я построила сетку, чуть приподняла два угла и наложила изображение сверху. Вдоль края оставила светлую полоску. Под ней видна тонкая тень.</p>
+   <a class="out" href="https://st.kp.yandex.net/images/film_big/635772.jpg" target="_blank" rel="noopener noreferrer">Оригинал на Кинопоиске <svg><use href="#ext"/></svg></a>
+ </article>
+</div></section>
+<section class="cream mats" id="materials"><div class="bound">
+ <div class="index"><b>02</b><i></i>Текстуры</div>
+ <div class="across"><h2>Как дерево<br>ловит <em>свет</em></h2><p>Для корпуса и стола я взяла готовые материалы из библиотеки <a class="in" href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven</a> с лицензией CC0. В одной карте хранится цвет, в другой — направление мелких неровностей. Вместе они определяют, как поверхность выглядит под лампой.</p></div>
+ <div class="samples">
+ @@materials@@
+ </div>
+</div></section>
+<section id="parts" class="dark part"><div class="bound">
+ <div class="index"><b>03</b><i></i>Геометрия</div>
+ <div class="split anatomy">
+   <div class="copy"><h2>Одна клавиша<br><em>по частям</em></h2>
+    <p>Я обошлась без Blender, готовых 3D-моделей и генераторов картинок. Вот как из простых форм складывается клавиша «П».</p>
+    <ol class="partsList">
+     <li><b>01</b><div><h3>Диск с буквой</h3><span>Букву я нарисовала на тёмном фоне в Canvas и перенесла на круглый диск.</span></div></li>
+     <li><b>02</b><div><h3>Латунный ободок</h3><span>Тонкое кольцо идёт по краю цилиндра. Закруглённый край даёт узкий блик.</span></div></li>
+     <li><b>03</b><div><h3>Резиновое основание</h3><span>Нижнюю часть колпачка я слегка сузила и сделала матовой.</span></div></li>
+     <li><b>04</b><div><h3>Стальной шток</h3><span>На нём сидит колпачок. При нажатии колпачок опускается, а шток остаётся на месте.</span></div></li>
+    </ol>
+   </div>
+   <figure class="specimen">
+    <div class="construction">
+      <div class="dashed"></div>
+      <div class="piece p-4"><img loading="lazy" src="@@k3@@" alt="Шток"><span>04</span></div>
+      <div class="piece p-3"><img loading="lazy" src="@@k2@@" alt="Основание"><span>03</span></div>
+      <div class="piece p-2"><img loading="lazy" src="@@k1@@" alt="Ободок"><span>02</span></div>
+      <div class="piece p-1"><img loading="lazy" src="@@k0@@" alt="Диск с буквой П"><span>01</span></div>
+    </div>
+    <figcaption class="rangeRow interactive"><button type="button" id="join">Собрать</button><input id="separate" type="range" min="0" max="100" value="100" aria-label="Расстояние между частями клавиши"><button type="button" id="split">Разобрать</button></figcaption>
+   </figure>
+ </div>
+ <details class="snippet"><summary><span>Как выглядит клавиша в коде</span><i>machine.mjs</i></summary><p>Фрагмент из функции <code>makeKeys</code>. Каждая строка добавляет одну деталь. В последней строке на диск наносится буква.</p><pre tabindex="0"><code><b>cylinder</b>(cap, rubber, 0, -0.071, 0, 0.316, 0.101, <mark>'y'</mark>, 36, 0.291)
+<b>cylinder</b>(cap, gold, 0, -0.011, 0, 0.324, 0.099, <mark>'y'</mark>, 40, 0.327)
+<b>ring</b>(cap, brass, 0, 0.044, 0, 0.301, 0.027, <mark>'y'</mark>, 40)
+<b>cylinder</b>(cap, ebony, 0, 0.042, 0, 0.287, 0.044, <mark>'y'</mark>, 40)
+const key = disc(button, glyph(ch, <mark>'#191c24'</mark>, <mark>'#fff5dc'</mark>, 110), 0, 0.068, 0, 0.268, true)</code></pre></details>
+ <div class="objects" id="objects">
+   <figure><img loading="lazy" src="@@keys@@" alt="Панель букв и клавиши крупным планом"><h3>Клавиатура</h3><p>Одну конструкцию я повторила 34 раза. В русской версии у каждой буквы есть своя клавиша, а точкой отмечен пробел.</p></figure>
+   <figure><img loading="lazy" src="@@cable@@" alt="Изогнутые соединительные провода на передней панели"><h3>Провода</h3><p>Я задала изгиб несколькими точками. Three.js провёл через них плавную кривую и построил вокруг неё трубку.</p></figure>
+   <figure><img loading="lazy" src="@@time@@" alt="Карманные часы, стрелки и цепочка на столе"><h3>Карманные часы</h3><p>Циферблат, схему на крышке и пятна на бумаге я нарисовала в Canvas. Для цепочки я соединила 91 кольцо.</p></figure>
+ </div>
+</div></section>
+<section id="light" class="cream light"><div class="bound">
+ <div class="index"><b>04</b><i></i>Свет и материалы</div>
+ <div class="across"><h2>Когда латунь<br>начинает <em>блестеть</em></h2>
+ <p>Я дважды отрисовала один ракурс. Слева у всех предметов один матовый материал. Справа вернула дереву, стеклу и металлу свои свойства и зажгла лампу. <strong class="interactive">Потяните разделитель.</strong></p></div>
+ <figure class="compare">
+  <img loading="lazy" src="@@live@@" alt="Сцена с деревянным корпусом, латунью и светом лампы">
+  <img class="clay" loading="lazy" src="@@clay@@" alt="Та же сцена в матовом сером материале">
+  <span class="badge before">Геометрия</span><span class="badge after">Готовая сцена</span>
+  <span class="handle interactive"><b><svg><use href="#drag"/></svg></b></span>
+  <input class="interactive" id="compare" aria-label="Сравнить геометрию и готовую сцену" type="range" min="0" max="100" value="43">
+ </figure>
+ <div class="trip">
+   <article><h3>Отражения</h3><p>В физической модели материалов (PBR) я задала, насколько каждая поверхность шероховатая и есть ли у неё металлический блеск.</p></article>
+   <article><h3>Два оттенка света</h3><p>Настольная лампа даёт тёплое пятно на дереве. Холодный свет сзади очерчивает края корпуса и отделяет его от стола.</p></article>
+   <article><h3>Мягкие тени</h3><p>Алгоритм Ambient Occlusion затемняет узкие зазоры между деталями. В конце шейдер добавляет лёгкое зерно и приглушает края кадра.</p></article>
+ </div>
+</div></section>
+<section id="current" class="dark last"><div class="bound">
+ <div class="index"><b>05</b><i></i>Анимация</div>
+ <div class="across"><h2>Как «П»<br>становится <em>«Ю»</em></h2><p>Когда вы меняете уровень, камера приближается к машине, а крышка открывается на петлях. Нажатие клавиши сдвигает правый ротор на один шаг. Программа вычисляет, через какие контакты пойдёт ток, и по этим точкам я строю световую дорожку.</p></div>
+ <figure class="circuit">
+   <div class="gear"><img src="@@gear@@" loading="lazy" alt="Три колеса, отражатель и цветные дорожки электрического сигнала">
+    <svg viewBox="0 0 1560 840" aria-hidden="true"><path id="wire" d="@@path@@" fill="none" stroke="none"/><circle id="spark" cx="1395" cy="377" r="13" fill="#ffffec"/><g class="ports"><circle cx="1395" cy="377" r="44" stroke="#76e4dd"/><text x="1395" y="377" fill="#76e4dd">П</text><circle cx="1370" cy="771" r="44" stroke="#ffcd75"/><text x="1370" y="771" fill="#ffcd75">Ю</text></g></svg>
+   </div>
+   <figcaption class="route"><span class="go">К отражателю</span><button class="interactive" type="button" id="run"><i>П</i><span>Пустить сигнал</span></button><span class="return">Обратно к лампе</span></figcaption>
+ </figure>
+ <div class="notes"><p>Чтобы сделать шестерёнку, я по очереди отметила вершины и впадины каждого зубца. Затем придала контуру толщину и чуть скруглила края.</p>
+ <p>В русской учебной версии колёса стартуют с «ААА». При первом нажатии «П» загорается «Ю». Если тут же нажать «П» снова, загорится «С». За время между двумя сигналами правый ротор сделал ещё один шаг.</p></div>
+</div></section>
+<section class="cream close"><div class="bound end">
+ <div><div class="kicker"><i></i>Сборка</div><h2>Весь стол —<br><em>в одном файле</em></h2></div>
+ <div class="copy"><p>В HTML самой «Энигмы» я упаковала код сцены, шрифты, текстуры и голос экскурсовода. На слабых устройствах браузер берёт заранее отрисованные ракурсы и анимацию открытия. Буквы и путь тока он по-прежнему вычисляет на лету.</p>
+ <a class="model" href="https://enigma.fireroom.chatgpt.site/" target="_blank" rel="noopener noreferrer">Исследовать «Энигму» <svg><use href="#ext"/></svg></a></div>
+</div></section>
+</main>
+<footer><div class="bound"><span>@@emblem@@</span><p>Создано на <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">Three.js</a> · Материалы <a href="https://polyhaven.com/" target="_blank" rel="noopener noreferrer">Poly Haven</a> · Афиша с <a href="https://www.kinopoisk.ru/film/635772/" target="_blank" rel="noopener noreferrer">Кинопоиска</a><br>Композиция и проверка по <a href="https://github.com/smixs/visual-story" target="_blank" rel="noopener noreferrer">Visual Story</a> Сергея Шимы · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p><a class="returnTop" href="#start" aria-label="Вернуться к началу"><svg><use href="#up"/></svg></a></div></footer>
+<script>/*JS*/</script>
+</body></html>

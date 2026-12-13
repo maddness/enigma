@@ -1,0 +1,11 @@
+node_modules/
+test-output/
+workshop/qa/
+workshop/scene.html
+frames/
+dist/studio.html
+*.log
+*.tmp
+.DS_Store
+.env*
+*.tgz
